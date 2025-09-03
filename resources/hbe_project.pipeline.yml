@@ -1,0 +1,14 @@
+# The main pipeline for hbe_project
+resources:
+  pipelines:
+    hbe_project_pipeline:
+      name: silver_hbe_project_pipeline
+      catalog: workspace
+      schema: hbe_project_${bundle.target}
+      serverless: true
+      libraries:
+        - notebook:
+            path: ../src/hbe_silver_pipeline.ipynb
+
+      configuration:
+        bundle.sourcePath: ${workspace.file_path}/src
